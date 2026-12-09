@@ -68,6 +68,10 @@ Planned for a future stage:
 
 The AppImage targets x86_64 Intel/AMD Linux systems. AppImages do not bundle the host system's glibc, so compatibility with every Linux distribution cannot be guaranteed.
 
+## Screenshot
+
+![Rclip Control Centre](screenshots/Screenshot_20261209_163424.png)
+
 ## Licence
 
 Released under the MIT License. See [LICENSE](LICENSE) for details.
