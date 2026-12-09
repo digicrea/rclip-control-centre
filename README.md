@@ -70,4 +70,4 @@ The AppImage targets x86_64 Intel/AMD Linux systems. AppImages do not bundle the
 
 ## Licence
 
-Licence information will be added before the first public release.
+Released under the MIT License. See [LICENSE](LICENSE) for details.
