@@ -1,42 +1,73 @@
-# Rclip Control Centre 0.3.0 (Stage 3 prototype)
+# Rclip Control Centre
 
-A graphical front end for the Rclip image-search AppImage. It never modifies Rclip.
+A graphical front end for the Rclip image-search application.
 
-## Run
-    ./run.sh            # or: python3 -m rclip_control
-On first start a "Find Rclip" dialog opens. Settings are stored in `~/.config/rclip-control/config.json`.
-Use `--config-dir /some/folder` to try the program without touching your real settings.
+Rclip Control Centre provides a graphical way to configure and run Rclip searches, review results and open selected images in an external image viewer. It does not modify Rclip or the images it searches.
 
-## Tests
-    python3 -m unittest discover -s tests -v
-Optional check against your real Rclip: see the docstring of `tests/test_real_rclip.py`.
+## Features
 
-## Layout
-    rclip_control/core/    no Qt: config, discovery (version/--help), folder locator, process runner
-    rclip_control/gui/     PySide6 windows and background threads
-    tests/                 unit tests with a stand-in Rclip, GUI smoke tests (offscreen)
-    docs/DEPENDENCIES.md
+- Locate and configure an existing Rclip installation.
+- Detect the installed Rclip version and supported capabilities.
+- Select the folder to search.
+- Enter search queries and run searches with progress reporting and cancellation.
+- Review search results, including score, filename and path.
+- Detect installed image viewers.
+- Search for and select an image viewer.
+- Set a persistent default viewer.
+- Open selected search results or automatically open results after a search.
 
-## Implemented
-Rclip installation locator, version/capability detection, search directory, query, search with progress and
-cancel, result list (score, file, path, count), persisted settings.
-Stage 3 adds installed image-viewer discovery, a searchable viewer picker, a persistent default viewer, automatic opening after a search (optional output mode), and opening selected result rows. Not yet: Rclip interactive mode and thumbnail window (stage 4), packaging (stage 5).
+## AppImage
 
-## Build a self-contained AppImage (Stage 5 packaging)
+A self-contained x86_64 Linux AppImage is available.
 
-The project now includes `pyproject.toml` and `build-appimage.sh`. The AppImage build bundles its own
-Python runtime and the PySide6 dependency; it does not rely on the target computer having Python or
-PySide6 installed. Rclip and the selected external image viewer remain separate applications.
+The AppImage bundles its own Python runtime and PySide6. Python and PySide6 do not need to be installed separately on the target computer.
 
-On an x86_64 Linux build machine with internet access, run:
+Rclip itself and the external image viewer remain separate applications and must be installed independently.
+
+Make the AppImage executable and launch it:
+
+    chmod +x rclip-control-centre-x86_64.AppImage
+    ./rclip-control-centre-x86_64.AppImage
+
+## Build from source
+
+Requirements:
+- Linux x86_64
+- Python 3.14
+- Internet connection for the initial build
+
+Build the AppImage with:
 
     ./build-appimage.sh
 
-The resulting AppImage is placed in `dist/`. The first build downloads the packaging tools and Python/
-Python-package components it needs. Review `python -m appimage.ctl check` output before building.
+The resulting AppImage is placed in `dist/`.
 
-Important: build on the oldest Linux baseline you intend to support, then test the resulting AppImage
-on every target computer. AppImages do not bundle the host's glibc, and they do not guarantee compatibility
-with every Linux distribution. This build currently targets x86_64 Intel/AMD Linux, not ARM Linux.
+The original source-based launcher is also available:
 
-The original source-based launcher remains available as `./run.sh` for development and troubleshooting.
+    ./run.sh
+
+## Tests
+
+Run the test suite with:
+
+    python3 -m unittest discover -s tests -v
+
+See `docs/DEPENDENCIES.md` for dependency information.
+
+## Project status
+
+Version 0.3.0 – Stage 3.
+
+The graphical search workflow and external image-viewer integration are implemented. The AppImage packaging has been completed and tested on two x86_64 Linux computers.
+
+Planned for a future stage:
+- Rclip interactive mode.
+- An internal thumbnail window.
+
+## Compatibility
+
+The AppImage targets x86_64 Intel/AMD Linux systems. AppImages do not bundle the host system's glibc, so compatibility with every Linux distribution cannot be guaranteed.
+
+## Licence
+
+Licence information will be added before the first public release.
