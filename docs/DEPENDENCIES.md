@@ -1,18 +1,36 @@
 # Dependencies
 
-| Dependency | Why it is needed | How it is installed |
-|---|---|---|
-| Python 3.14 (system `python3`) | Runs the application | Already part of Kubuntu |
-| PySide6 6.10.2: `python3-pyside6.qtwidgets` (pulls in `.qtcore`, `.qtgui`, `libpyside6-py3-6.10`, `libshiboken6-py3-6.10`) | The Qt window toolkit; the only module imports are `QtCore`, `QtGui`, `QtWidgets` | `sudo apt install python3-pyside6.qtwidgets` (done, verified: 6.10.2) |
-| Rclip AppImage (4.1.3 tested) | The search engine; executed as a subprocess, never modified | Provided by you, in any folder |
-| FUSE 2 (`libfuse2t64`) | Needed by AppImages in general. Only needed if an AppImage fails with a FUSE error | Not installed or changed by this app |
-| Desktop Entry applications (XDG) | Discover installed image viewers such as gThumb and Gwenview | Uses existing `.desktop` files; no extra Python package |
-| gThumb / Gwenview or another image viewer | Optional external result destination (stage 3) | Install through the distribution package manager if desired |
-| Konsole | Only for Rclip's interactive terminal UI (stage 4) | Part of Kubuntu |
+## Running from source
 
-Everything else is the Python standard library (`subprocess`, `json`, `pathlib`, `threading`, `re`, `os`).
-No pip packages, no virtual environment, no root privileges.
+| Dependency | Purpose |
+|---|---|
+| Python 3.10 or newer | Runs the application |
+| PySide6 6.10.2 | Qt GUI framework |
+| Rclip AppImage 4.1.3 or compatible version | Image-search engine; installed separately |
+| External image viewer | Opens selected search results; optional |
 
-Optional, not installed: `python3-pyside6.qttest` (not needed; the tests avoid QtTest).
+Install the Python dependencies using the project's packaging configuration.
+The source launcher (`run.sh`) uses the system Python installation.
 
-Packaging note: the `core/` package never imports Qt, so a later AppImage only has to bundle PySide6 for `gui/`.
+## Building the AppImage
+
+The build script requires:
+- Linux x86_64.
+- Python with the `venv` and `pip` modules.
+- Internet access for downloading build dependencies.
+
+The build script creates a local virtual environment and installs the project
+and the AppImage packaging tool. The AppImage configuration specifies Python
+3.14 for the bundled runtime.
+
+The resulting AppImage includes Python, PySide6 and the required Qt runtime
+components. These do not need to be installed separately on the target system.
+
+## External requirements
+
+- Rclip must be installed separately.
+- An external image viewer is required only when opening search results.
+- AppImage may require FUSE 2 support on systems where it is not already available.
+- The host Linux system supplies glibc and other system-level runtime components.
+
+The application does not install system packages or require root privileges.
