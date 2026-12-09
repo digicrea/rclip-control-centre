@@ -1,0 +1,71 @@
+usage: rclip [-h] [--version] [--add QUERY] [--subtract QUERY] [--top TOP] [--interactive |
+             --preview | --filepath-only | --null | --json] [--force-interactive] [--force-preview]
+             [--preview-height PREVIEW_HEIGHT_PX] [--no-indexing]
+             [--indexing-batch-size INDEXING_BATCH_SIZE] [--exclude-dir EXCLUDE_DIR]
+             [--include-hidden] [--experimental-raw-support] [--max-image-megapixels MP]
+             [query]
+
+rclip is a semantic photo search tool for the command line;
+it searches images in the current directory and its subdirectories
+
+positional arguments:
+  query                 a text query or a path/URL to an image file; cannot be used with
+                        --interactive
+
+options:
+  -h, --help            show this help message and exit
+  --version, -v         prints "rclip 4.1.3"
+  --add, -a, + QUERY    a text query or a path/URL to an image file to add to the "original" query,
+                        can be used multiple times
+  --subtract, --sub, -s, - QUERY
+                        a text query or a path/URL to an image file to subtract from the "original"
+                        query, can be used multiple times
+  --top, -t TOP         number of top results to display, or load per search batch with
+                        --interactive; default: 10, or 100 with --interactive; interactive maximum:
+                        100
+  --interactive, -i     opens the interactive terminal UI; enter text queries in the UI
+  --preview, -p         preview results in the terminal using Kitty graphics (e.g. Kitty, Ghostty,
+                        latest iTerm2, Konsole)
+  --filepath-only, -f   outputs only filepaths
+  --null, -0            outputs only filepaths, each terminated by a NUL character instead of a
+                        newline (for xargs -0)
+  --json                outputs results as a JSON array of {"score": ..., "filepath": ...} objects,
+                        ordered from the best match; progress and warnings go to stderr
+  --force-interactive   forces interactive mode even if the terminal is not recognized as supporting
+                        Kitty graphics
+  --force-preview       forces image previews even if the terminal is not recognized as supporting
+                        Kitty graphics
+  --preview-height, -H PREVIEW_HEIGHT_PX
+                        preview height in pixels; default: 400
+  --no-indexing, --skip-index, --skip-indexing, -n
+                        allows to skip updating the index if no images were added, changed, or
+                        removed
+  --indexing-batch-size, -b INDEXING_BATCH_SIZE
+                        the size of the image batch used when updating the search index; larger
+                        values may improve the indexing speed a bit on some hardware but will
+                        increase RAM usage; default: 8
+  --exclude-dir EXCLUDE_DIR
+                        dir to exclude from search, can be used multiple times; adding this argument
+                        overrides the default of ("@eaDir", "node_modules", ".git", "System Volume
+                        Information")
+  --include-hidden      index and search dot-prefixed hidden files and directories (e.g. .DS_Store,
+                        ._IMG_1234.JPG, .Spotlight-V100); by default they are skipped since they are
+                        usually OS metadata rather than user files
+  --experimental-raw-support
+                        enables support for RAW images (3FR, ARW, CR2, CR3, DNG, ERF, IIQ, MOS, MRW,
+                        NEF, NRW, ORF, PEF, RAF, RW2, and SRW)
+  --max-image-megapixels MP
+                        maximum size, in megapixels, an image may have to be indexed; larger images
+                        are skipped to avoid running out of memory on huge or maliciously crafted
+                        images; pass "none" to disable the limit; default: chosen automatically
+                        based on available memory
+
+hints:
+  - relative file path should be prefixed with ./, e.g. "./cat.jpg", not "cat.jpg"
+  - any query can be prefixed with a multiplier, e.g. "2:cat", "0.5:./cat-sleeps-on-a-chair.jpg";
+    adding a multiplier is especially useful when combining image and text queries because image
+    queries are usually weighted more than text ones
+  - higher scores mean better matches; compare scores only within the results of one query
+
+get help:
+  https://github.com/yurijmikhalevich/rclip/discussions/new/choose
